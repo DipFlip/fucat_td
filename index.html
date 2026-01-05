@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Cat Tower Defense</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+    body {
+      background: #1a1a2e;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 100vh;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    }
+    #game-container {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 10px;
+    }
+    #game-canvas {
+      border: 3px solid #e94560;
+      border-radius: 8px;
+    }
+    #ui-panel {
+      display: flex;
+      gap: 20px;
+      align-items: center;
+      background: #16213e;
+      padding: 15px 25px;
+      border-radius: 8px;
+      color: white;
+    }
+    .stat {
+      font-size: 18px;
+    }
+    #tower-select {
+      display: flex;
+      gap: 10px;
+    }
+    .tower-btn {
+      background: #0f3460;
+      border: 2px solid #e94560;
+      border-radius: 8px;
+      padding: 10px 15px;
+      color: white;
+      cursor: pointer;
+      font-size: 24px;
+      transition: all 0.2s;
+    }
+    .tower-btn:hover {
+      background: #e94560;
+      transform: scale(1.1);
+    }
+    .tower-btn.selected {
+      background: #e94560;
+      box-shadow: 0 0 10px #e94560;
+    }
+    .tower-btn .cost {
+      font-size: 12px;
+      display: block;
+    }
+    #start-btn {
+      background: #e94560;
+      border: none;
+      border-radius: 8px;
+      padding: 10px 20px;
+      color: white;
+      cursor: pointer;
+      font-size: 16px;
+      font-weight: bold;
+    }
+    #start-btn:hover {
+      background: #ff6b6b;
+    }
+    #start-btn:disabled {
+      background: #555;
+      cursor: not-allowed;
+    }
+    #game-over {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      background: rgba(0,0,0,0.9);
+      padding: 40px;
+      border-radius: 15px;
+      text-align: center;
+      color: white;
+      display: none;
+    }
+    #game-over h1 {
+      font-size: 48px;
+      margin-bottom: 20px;
+    }
+    #restart-btn {
+      background: #e94560;
+      border: none;
+      border-radius: 8px;
+      padding: 15px 30px;
+      color: white;
+      cursor: pointer;
+      font-size: 18px;
+      font-weight: bold;
+      margin-top: 20px;
+    }
+  </style>
+</head>
+<body>
+  <div id="game-container">
+    <div id="ui-panel">
+      <span class="stat" id="currency">🐟 100</span>
+      <span class="stat" id="lives">❤️ 20</span>
+      <span class="stat" id="wave">Wave: 0</span>
+      <div id="tower-select">
+        <button class="tower-btn" data-tower="basic" title="Basic Cat - Medium range, slow attack">
+          🐱<span class="cost">🐟 50</span>
+        </button>
+        <button class="tower-btn" data-tower="fast" title="Fast Cat - Short range, rapid fire">
+          😺<span class="cost">🐟 75</span>
+        </button>
+        <button class="tower-btn" data-tower="sniper" title="Sniper Cat - Long range, high damage">
+          😼<span class="cost">🐟 100</span>
+        </button>
+      </div>
+      <button id="start-btn">Start Wave</button>
+    </div>
+    <canvas id="game-canvas"></canvas>
+  </div>
+  <div id="game-over">
+    <h1 id="game-over-title">Game Over!</h1>
+    <p id="game-over-msg">The mice invaded your home!</p>
+    <button id="restart-btn">Play Again</button>
+  </div>
+  <script type="module" src="/src/main.ts"></script>
+</body>
+</html>
